@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(run)",
+      "Bash(npm install *)",
+      "Bash(node *)"
+    ]
+  }
+}

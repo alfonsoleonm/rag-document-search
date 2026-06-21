@@ -1,0 +1,73 @@
+<section class="panel">
+  <h2 class="panel__title">Query Contracts</h2>
+
+  <div class="query-form">
+    <textarea
+      class="query-form__input"
+      rows="3"
+      placeholder="Ask a question about your contracts… (Ctrl+Enter to submit)"
+      [value]="question()"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+    ></textarea>
+    <button
+      class="btn btn--primary"
+      (click)="submit()"
+      [disabled]="!question().trim() || loading()"
+    >
+      @if (loading()) {
+        <span class="spinner"></span>
+        Searching…
+      } @else {
+        Search
+      }
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state">
+      <span class="spinner spinner--lg"></span>
+      <p>Searching documents…</p>
+    </div>
+  }
+
+  @if (!loading() && results().length > 0) {
+    <div class="results">
+      <p class="results__count">{{ results().length }} result{{ results().length !== 1 ? 's' : '' }} found</p>
+      @for (result of results(); track $index) {
+        <div class="result-card">
+          <div class="result-card__header">
+            <span class="result-card__doc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+              </svg>
+              {{ result.documentName }}
+            </span>
+            <span class="result-card__score" [class.result-card__score--high]="result.score >= 0.8">
+              {{ (result.score * 100).toFixed(1) }}%
+            </span>
+          </div>
+          <p class="result-card__excerpt">{{ result.text }}</p>
+        </div>
+      }
+    </div>
+  }
+
+  @if (!loading() && searched() && results().length === 0 && !error()) {
+    <div class="empty-state">
+      <p>No matching passages found.</p>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="status status--error">
+      <svg class="status__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+      </svg>
+      <div>
+        <p class="status__title">Query failed</p>
+        <p class="status__detail">{{ error() }}</p>
+      </div>
+    </div>
+  }
+</section>

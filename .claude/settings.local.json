@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs kill -9)",
+      "Bash(node src/index.js)",
+      "Bash(curl -s -X POST http://localhost:3001/api/extract -F file=@/tmp/test_valid.pdf)",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s -X POST http://localhost:3001/api/extract)",
+      "Bash(kill %1)",
+      "Bash(node *)",
+      "Bash(curl -s -X POST http://localhost:3001/api/extract -F file=@/tmp/test_scanned.pdf)",
+      "Skill(run)"
+    ]
+  }
+}
